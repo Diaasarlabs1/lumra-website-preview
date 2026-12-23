@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMRA</title>
+<meta name="description" content="">
+<!-- lumralab.com v08 SAMPLE (PROPOSED). PDP template: product.html?id=<code>. Text = old site PDP fields verbatim; name + size = catalogue v21. No scroll motion. -->
+<link rel="preload" href="assets/fonts/Amulya-Light.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="assets/fonts/Amulya-Medium.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=13p">
+<style>
+.pdp{padding-top:calc(var(--pad) + var(--head) + 22px);padding-bottom:clamp(64px,6vw,104px)}
+.crumb{margin-bottom:22px;color:var(--ink-2)}
+.crumb a:hover{text-decoration:underline;text-underline-offset:3px}
+.gal{grid-column:1/8;position:relative}
+.stage{position:relative;height:calc(100svh - var(--head) - 2*var(--pad) - 116px);min-height:520px;border-radius:var(--r-s);overflow:hidden;background:var(--tile);outline:none}
+.stage .trk{position:absolute;inset:0}
+.stage figure{position:absolute;inset:0;margin:0;transition:opacity .6s cubic-bezier(.445,.05,.55,.95),transform .9s cubic-bezier(.215,.61,.355,1)}
+.stage figure img{width:100%;height:100%;object-fit:contain;padding:6% 0}
+.stage figure.bx{opacity:0;transform:scale(.97)}
+.stage figure.bx img{padding:8% 6%}
+.stage.has-box:hover figure.pk,.stage.has-box:focus-visible figure.pk,.stage.has-box.on figure.pk{opacity:0;transform:scale(1.03)}
+.stage.has-box:hover figure.bx,.stage.has-box:focus-visible figure.bx,.stage.has-box.on figure.bx{opacity:1;transform:none}
+.stage:focus-visible{box-shadow:0 0 0 2px var(--ink)}
+.gal .hint{display:flex;justify-content:center;align-items:center;gap:10px;margin:14px 0 0;color:var(--ink-2);white-space:nowrap}
+.gal .dots{display:flex;gap:6px}.gal .dots i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.3;transition:opacity .3s}
+.gal .dots i.a{opacity:1}
+.gal .hint .t-touch{display:none}
+@media (prefers-reduced-motion:reduce){.stage figure{transition:none}}
+.info{grid-column:9/13;align-self:start;position:sticky;top:calc(var(--pad) + var(--head) + 24px)}
+.info .ln{display:inline-flex;align-items:center;gap:10px;color:var(--ink-2)}
+.info .ln img{width:auto;height:20px}
+.info .ln:hover{color:var(--dark)}
+.info h1{font-size:clamp(40px,3.7vw,64px);font-weight:700;letter-spacing:-.04em;line-height:.95;margin-top:18px}
+.info .sub{font-size:clamp(21px,1.6vw,26px);font-weight:300;letter-spacing:-.015em;line-height:1.2;margin-top:14px}
+.info .act{margin-top:22px;font-size:15px;line-height:1.5}
+.info .act b{font-weight:500}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:22px;padding:16px 0;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+.meta .sz{font-size:17px}
+.meta .price{font-size:15px}
+.buy{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:18px}
+.buy .qty{height:56px}.buy .qty button{height:54px;width:46px}
+.buy #atc{width:100%;min-height:56px;font-size:14px;letter-spacing:.12em}   /* P1 (CRO): the main action reads first in the buy column */
+.pairs{margin-top:18px;padding:14px;border-radius:var(--r-s);background:var(--mist)}
+.pairs ul{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pairs li{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center}
+.pairs .thumb{width:52px}
+.pairs li>span{display:grid;gap:2px;font-size:15px;line-height:1.2}
+.pairs li a:hover{text-decoration:underline;text-underline-offset:3px}
+.pw-go{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
+.pw-go .btn{min-height:46px;padding:0 22px;margin-left:auto}
+.svc{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:14px;color:var(--ink-2)}
+.svc li{display:inline-flex;align-items:center;gap:8px}
+.svc li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--olive)}
+.facts{display:grid;grid-template-columns:1fr 1fr;margin-top:26px;border-top:1.5px solid var(--line)}
+.facts div{padding:16px 16px 16px 0;border-bottom:1.5px solid var(--line)}
+.facts div:nth-child(even){padding-left:16px;border-left:1.5px solid var(--line)}
+.facts dt{color:var(--ink-2)}
+.facts dd{font-size:16px;line-height:1.4;margin-top:6px}
+
+/* below the fold */
+.blk .lab{grid-column:1/4;padding-top:8px}
+.blk .bd{grid-column:4/13}
+.blk h2{margin-bottom:clamp(32px,3.4vw,56px)}
+.actives{background:var(--mist)}
+.acards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut)}
+.acard{background:var(--ivory);border-radius:var(--r-s);padding:24px 24px 28px;display:flex;flex-direction:column;min-height:220px}
+.acard .n{color:var(--ink-2)}
+.acard h3{font-size:clamp(26px,2.1vw,34px);font-weight:300;letter-spacing:-.025em;line-height:1.05;margin:auto 0 12px;padding-top:36px}
+.acard p{font-size:15px;line-height:1.5;color:var(--ink-2)}
+.steps li{display:grid;grid-template-columns:72px 1fr 1.1fr;gap:var(--gut);padding:26px 0;border-top:1.5px solid var(--line);align-items:baseline}
+
+.steps .i{font-size:36px;font-weight:300;letter-spacing:-.03em;line-height:1}
+.steps h3{font-size:clamp(24px,2vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.steps .fq{margin-top:8px;color:var(--ink-2)}
+.steps p.t{font-size:17px;line-height:1.55}
+.resbox{display:grid;grid-template-columns:72px 1fr 1.1fr;gap:var(--gut);align-items:baseline;padding:26px 0;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+.resbox p.r{font-size:clamp(19px,1.5vw,23px);line-height:1.4;font-weight:300;letter-spacing:-.01em}
+.action{color:var(--ivory)}
+.action .lead{max-width:44ch;font-weight:300;font-size:clamp(20px,1.65vw,27px);line-height:1.38;letter-spacing:-.01em}
+.action ul{margin-top:clamp(32px,3.4vw,52px);display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gut)}
+.action li{padding:16px 0;border-top:1.5px solid var(--line-on-dark);font-size:17px;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut)}
+.two h2{font-size:clamp(30px,2.6vw,44px);margin-bottom:20px}
+.two p{font-size:16px;line-height:1.6;max-width:56ch}
+details{border-top:1.5px solid var(--line)}
+details:last-of-type{border-bottom:1.5px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .pm{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-family:Georgia,serif;transition:transform .3s var(--ui)}
+details[open] summary .pm{transform:rotate(45deg)}
+details .dd{padding:0 0 22px;font-size:15px;line-height:1.6;color:var(--ink-2);max-width:72ch}
+.inci .dd{font-size:14px;line-height:1.7}
+.faq summary{font-size:clamp(18px,1.4vw,21px);line-height:1.35}
+.sticky-atc{display:grid;grid-template-columns:auto auto;gap:18px;align-items:center;position:fixed;right:var(--pad);bottom:calc(var(--pad) + 8px);z-index:56;
+  background:var(--ivory);border:1.5px solid var(--line);border-radius:999px;padding:8px 8px 8px 24px;box-shadow:0 10px 30px rgba(40,45,1,.12);
+  transform:translateY(160%);transition:transform .45s var(--ui)}
+.sticky-atc.on{transform:none}
+.sticky-atc p{font-size:15px;line-height:1.2;font-weight:500;margin:0}
+.sticky-atc span{display:block;font-size:13px;color:var(--ink-2);font-weight:400}
+@media (hover:none){
+  .stage .trk{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .stage .trk::-webkit-scrollbar{display:none}
+  .stage figure{position:relative;inset:auto;height:100%;flex:0 0 100%;scroll-snap-align:center;opacity:1!important;transform:none!important}
+  .gal .hint .t-hover{display:none}.gal .hint .t-touch{display:inline}
+}
+@media (max-width:860px){
+  .pdp{padding-top:calc(var(--pad) + var(--head) + 8px)}
+  .crumb{margin-bottom:14px}
+  .gal{grid-column:1/13}
+  .stage{height:40svh;min-height:280px;aspect-ratio:auto}
+  .pdp{padding-bottom:110px}
+  .gal .hint{margin-top:8px}
+  .info{margin-top:16px}
+  .info{grid-column:1/13;position:static;margin-top:26px}
+  .info h1{font-size:42px}
+  .facts{grid-template-columns:1fr}
+  .facts div:nth-child(even){padding-left:0;border-left:0}
+  .blk .lab,.blk .bd{grid-column:1/13}
+  .blk .lab{margin-bottom:18px}
+  .acards{grid-template-columns:1fr}
+  .acard{min-height:0}.acard h3{padding-top:24px}
+  .steps li{grid-template-columns:44px 1fr;row-gap:12px}
+  .steps li p.t{grid-column:2}
+  .steps .i{font-size:28px}
+  .resbox{grid-template-columns:44px 1fr}.resbox p.r{grid-column:2}
+  .action ul{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr;row-gap:56px}
+  .sticky-atc{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;position:fixed;left:var(--pad);right:var(--pad);bottom:var(--pad);z-index:56;
+    background:var(--ivory);border:0;box-shadow:none;border-top:1.5px solid var(--line);border-radius:0 0 var(--r) var(--r);padding:10px 14px 12px calc(var(--m));transform:translateY(110%);transition:transform .35s var(--ui)}
+  .sticky-atc.on{transform:none}
+  .sticky-atc p{font-size:15px;line-height:1.2;font-weight:500}
+  .sticky-atc span{display:block;font-size:13px;color:var(--ink-2);font-weight:400}
+}
+</style>
+</head>
+<body data-page="product">
+<main id="main">
+  <article id="pdp"></article>
+</main>
+<div class="sticky-atc" id="satc" aria-hidden="true"></div>
+
+<script src="data.js?v=13p"></script>
+<script src="assets/site.js?v=13p"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.LUMRA, U = window.LUMRA_UI, $ = U.$, esc = U.esc, S = D.service;
+  var id = (new URLSearchParams(location.search).get('id') || 'AD01').toUpperCase();
+  var p = U.byCode[id] || U.byCode.AD01, L = U.lineBy[p.line];
+  document.title = p.name + ' ' + p.size + ' | LUMRA';
+  var md = document.querySelector('meta[name=description]'); md.content = p.subtitle + ' ' + (p.benefit || '');
+
+  // gallery: the bottle only; hover (desktop) or swipe (touch) shows the bottle with its box
+  var im = p.img, hasBox = !!im.box;
+  var galHTML = '<div class="stage' + (hasBox ? ' has-box' : '') + '" id="stage"' + (hasBox ? ' tabindex="0" aria-label="' + esc(p.name) + '. Hover, focus or swipe to see it with its box."' : '') + '><div class="trk" id="trk">' +
+      '<figure class="pk">' + U.img(im.pack, '(max-width:860px) 92vw, 56vw', '', true) + '</figure>' +
+      (hasBox ? '<figure class="bx">' + U.img(im.box, '(max-width:860px) 92vw, 56vw') + '</figure>' : '') +
+    '</div></div>' +
+    (hasBox ? '<p class="hint micro" aria-hidden="true"><span class="dots"><i class="a"></i><i></i></span><span class="t-hover">Hover to see the box</span><span class="t-touch">Swipe to see the box</span></p>' : '');
+
+  var facts = [['Who it is for', p.pourQui], ['When', p.quand], ['Texture', p.texture], ['First results', p.resultats]];
+  var actLine = p.actives.map(function (a) { return a.name; }).join(' · ');
+
+  // complete the routine: share a concern, prefer other steps, max 3
+  var mine = p.concerns;
+  var pool = D.products.filter(function (x) { return x.code !== p.code && x.concerns.some(function (c) { return mine.indexOf(c) >= 0; }); });
+  pool.sort(function (a, b) { return (a.type === p.type) - (b.type === p.type) || a.typeOrder - b.typeOrder; });
+  var seen = {}, routine = [];
+  pool.forEach(function (x) { if (routine.length < 3 && !seen[x.type]) { seen[x.type] = 1; routine.push(x); } });
+  pool.forEach(function (x) { if (routine.length < 3 && routine.indexOf(x) < 0) routine.push(x); });
+
+  var pairs = routine.slice(0, 2);
+  var concernLinks = p.concerns.map(function (c) { return '<a class="link micro" href="shop.html?concern=' + c + '">' + esc(U.concernBy[c].name) + '</a>'; }).join(' ');
+  var n2 = function (i) { return (i < 9 ? '0' : '') + (i + 1); };
+
+  $('#pdp').innerHTML =
+    '<section class="pdp wrap" data-tone="light" aria-labelledby="pn">' +
+      '<nav class="crumb micro" aria-label="Breadcrumb"><a href="shop.html">Shop</a> / <a href="shop.html?line=' + L.slug + '">' + esc(L.name) + '</a> / <span aria-current="page">' + esc(p.name) + '</span></nav>' +
+      '<div class="g">' +
+        '<div class="gal" id="gal">' + galHTML + '</div>' +
+        '<div class="info">' +
+          '<a class="ln micro" href="shop.html?line=' + L.slug + '"><img src="' + L.icon_olive + '" alt="" width="16" height="20">' + esc(L.name) + ' collection</a>' +
+          '<h1 id="pn">' + esc(p.name) + '</h1>' +
+          '<p class="sub">' + esc(p.subtitle) + '</p>' +
+          '<p class="act"><b>Key actives</b> · ' + esc(actLine) + '</p>' +
+          '<div class="meta"><span class="sz">' + esc(p.size) + ' · ' + esc(p.typeLabel) + '</span><span class="pr">' + U.priceHTML(p) + '</span></div>' +
+          '<div class="buy"><div class="qty" role="group" aria-label="Quantity"><button type="button" id="qm" aria-label="Decrease quantity">−</button><output id="qv" aria-live="polite">1</output><button type="button" id="qp" aria-label="Increase quantity">+</button></div>' +
+          '<button class="btn" type="button" id="atc" data-origin="pdp" data-add="' + p.code + '" data-qty="1">Add to cart</button></div>' +
+          // "Pairs with" (plan §5.5): 2 products from the same concern, other steps first; one "Add both"
+          (pairs.length ? '<section class="pairs" aria-labelledby="pwT"><p class="micro" id="pwT">Pairs with</p><ul>' + pairs.map(function (x) {
+            return '<li><a class="thumb" href="product.html?id=' + x.code + '" tabindex="-1">' + U.pack(x, '64px', 0.78, 0.8) + '</a><span><span class="micro muted">' + esc(x.typeLabel) + '</span><a href="product.html?id=' + x.code + '">' + esc(x.name) + '</a></span></li>'; }).join('') + '</ul>' +
+            '<div class="pw-go">' + U.setPriceHTML([p.code].concat(pairs.map(function (x) { return x.code; }))) + '<button class="btn" type="button" data-origin="pairs" data-adds="' + pairs.map(function (x) { return x.code; }).join(',') + '">Add both</button></div></section>' : '') +
+          '<ul class="svc">' + p.service.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
+          '<dl class="facts">' + facts.map(function (f) { return '<div><dt class="micro">' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
+        '</div>' +
+      '</div>' +
+    '</section>' +
+
+    '<section class="sec blk actives wrap" data-tone="light" aria-labelledby="aT"><div class="g">' +
+      '<p class="lab micro">(02) Key actives</p><div class="bd"><h2 class="disp h2" id="aT"><strong>Key</strong> actives.</h2>' +
+      '<div class="acards">' + p.actives.map(function (a, i) { return '<div class="acard"><p class="n micro">' + n2(i) + '</p><h3>' + esc(a.name) + '</h3><p>' + esc(a.role) + '</p></div>'; }).join('') + '</div></div></div></section>' +
+
+    '<section class="sec blk wrap" data-tone="light" aria-labelledby="mT"><div class="g">' +
+      '<p class="lab micro">(03) How to use</p><div class="bd"><h2 class="disp h2" id="mT"><strong>How</strong> to use.</h2>' +
+      '<ol class="steps">' + p.steps.map(function (s, i) { return '<li><span class="i">' + n2(i) + '</span><div><h3>' + esc(s.when) + '</h3><p class="fq micro">' + esc(s.freq) + '</p></div><p class="t">' + esc(s.text) + '</p></li>'; }).join('') + '</ol>' +
+      (p.result ? '<div class="resbox"><span></span><p class="micro">First results</p><p class="r">' + esc(p.result) + '</p></div>' : '') +
+      '</div></div></section>' +
+
+    '<section class="sec blk action wrap" data-tone="dark" style="background:' + L.surface + '" aria-labelledby="sT"><div class="g">' +
+      '<p class="lab micro">(04) What it does</p><div class="bd"><h2 class="disp h2" id="sT"><strong>What</strong> it does.</h2>' +
+      p.actionP.map(function (t) { return '<p class="lead">' + esc(t) + '</p>'; }).join('') +
+      '<ul>' + p.actionB.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div></div></section>' +
+
+    '<section class="sec blk wrap" data-tone="light" aria-label="Safety and ingredients"><div class="g">' +
+      '<p class="lab micro">(05) Safety · Ingredients</p><div class="bd two">' +
+        '<div><h2 class="disp"><strong>Safety</strong> and tolerance</h2>' + p.safety.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>' +
+        '<div><h2 class="disp"><strong>Ingredients</strong></h2><details class="inci"><summary class="micro">Full ingredient list (INCI)<span class="pm" aria-hidden="true">+</span></summary><p class="dd">' + esc(p.inci) + '</p></details>' +
+        '<p class="small muted" style="margin-top:22px">For: ' + concernLinks + '</p></div>' +
+      '</div></div></section>' +
+
+    '<section class="sec blk wrap" data-tone="light" aria-labelledby="rT" style="padding-top:0"><hr class="rule" style="margin-bottom:clamp(64px,6vw,104px)"><div class="g sh">' +
+      '<p class="lab micro">(06) Complete the routine</p><h2 class="ttl disp h2" id="rT"><strong>Complete</strong> the routine.</h2></div>' +
+      '<div class="cards">' + routine.map(function (x) { return U.card(x); }).join('') + '</div></section>' +
+
+    (p.faq.length ? '<section class="sec blk faq wrap" data-tone="light" aria-labelledby="fT" style="padding-top:0"><div class="g">' +
+      '<p class="lab micro">(07) Questions</p><div class="bd"><h2 class="disp h2" id="fT"><strong>Your</strong> questions.</h2>' +
+      p.faq.map(function (f) { return '<details><summary>' + esc(f.q) + '<span class="pm" aria-hidden="true">+</span></summary><p class="dd">' + esc(f.a) + '</p></details>'; }).join('') +
+      '</div></div></section>' : '');
+
+  // quantity stepper -> data-qty on the add button (shared cart handler)
+  var q = 1, atc = $('#atc');
+  function setQ(v) { q = Math.max(1, Math.min(9, v)); $('#qv').textContent = q; atc.dataset.qty = q; }
+  $('#qm').addEventListener('click', function () { setQ(q - 1); });
+  $('#qp').addEventListener('click', function () { setQ(q + 1); });
+
+  // mobile gallery counter is static per slide; sticky add-to-cart once the main button leaves the viewport
+  var satc = $('#satc'), bar = $('#bar');
+  satc.innerHTML = '<p>' + esc(p.name) + '<span>' + esc(p.size) + ' · ' + (U.price(p) ? U.money(U.price(p)) : 'Pay on delivery') + '</span></p><button class="btn" type="button" data-add="' + p.code + '" tabindex="-1">Add</button>';
+  U.retone(); bar.classList.add('hide');
+
+  // dots follow the visible view: hover/focus on desktop, scroll position on touch
+  var stage = $('#stage'), trk = $('#trk'), dots = document.querySelectorAll('.gal .dots i');
+  function dot(n) { dots.forEach(function (d, i) { d.classList.toggle('a', i === n); }); }
+  if (dots.length) {
+    ['mouseenter', 'focus'].forEach(function (e) { stage.addEventListener(e, function () { dot(1); }); });
+    ['mouseleave', 'blur'].forEach(function (e) { stage.addEventListener(e, function () { dot(0); }); });
+    trk.addEventListener('scroll', function () { dot(trk.scrollLeft > trk.clientWidth / 2 ? 1 : 0); }, { passive: true });
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      var mob = innerWidth <= 860;   // mobile: the Add bar is always there (the pill bar stays hidden on the PDP)
+      var past = mob || (!es[0].isIntersecting && es[0].boundingClientRect.top < 0);
+      satc.classList.toggle('on', past); satc.setAttribute('aria-hidden', !past);
+      satc.querySelector('button').tabIndex = past ? 0 : -1;
+      bar.classList.add('hide');   // no pill on the PDP (desktop too): no stacking with the sticky Add
+    }).observe(atc);
+  }
+})();
+</script>
+</body>
+</html>
